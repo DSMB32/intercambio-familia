@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Intercambio de Regalos · Familia 2026</title>
+  <meta name="description" content="Sorteo del intercambio de regalos de la familia, 2026.">
+  <meta name="theme-color" content="#1d4634">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #1d4634;
+      --green-2: #2a5e46;
+      --cream: #f8f1e4;
+      --paper: #fffaf1;
+      --red: #b3262e;
+      --gold: #dca33b;
+      --blue: #2c5a86;
+      --magenta: #9e2f68;
+      --ink: #26221d;
+      --muted: #6e655a;
+      --line: #e6dccb;
+      --radius: 18px;
+      --shadow: 0 1px 2px rgba(38, 34, 29, .06), 0 8px 24px rgba(38, 34, 29, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "Nunito", system-ui, -apple-system, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--cream);
+      min-height: 100vh;
+    }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.12; margin: 0; }
+    button { font: inherit; cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    /* Franja inspirada en los tejidos de Guatemala */
+    .band {
+      height: 18px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cpath d='M0 18 9 9 18 18 27 9 36 18Z' fill='%23dca33b'/%3E%3Cpath d='M0 0 9 9 18 0 27 9 36 0Z' fill='%239e2f68'/%3E%3Cpath d='M9 6 12 9 9 12 6 9Z M27 6 30 9 27 12 24 9Z' fill='%23f8f1e4'/%3E%3C/svg%3E") repeat-x,
+        var(--red);
+      background-size: 36px 18px;
+    }
+    .band.thin { height: 10px; background-size: 20px 10px; }
+
+    .hero {
+      background: var(--green);
+      color: var(--cream);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner { padding: 40px 20px 44px; max-width: 720px; margin: 0 auto; position: relative; }
+    .hero .eyebrow {
+      display: inline-block;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: 14px;
+      color: var(--gold);
+      margin: 0 0 12px;
+    }
+    .hero h1 { font-size: clamp(34px, 8vw, 58px); font-weight: 800; }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero .note {
+      margin: 18px auto 0;
+      max-width: 520px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 600;
+      font-size: 16px;
+      display: inline-block;
+    }
+    .snow { position: absolute; inset: 0; pointer-events: none; opacity: .35; }
+    .snow span { position: absolute; color: var(--cream); font-size: 14px; }
+
+    .demo-banner {
+      background: var(--gold);
+      color: var(--ink);
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 8px 12px;
+    }
+
+    main, .below { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+    main { margin-top: -22px; position: relative; z-index: 2; }
+
+    .card {
+      background: var(--paper);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      padding: 28px 22px;
+    }
+    .card + .card, .below .card { margin-top: 20px; }
+    .card h2 { font-size: 27px; font-weight: 800; color: var(--green); }
+    .card .sub { color: var(--muted); margin: 6px 0 0; }
+    .center { text-align: center; }
+
+    /* Botones */
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-weight: 800;
+      font-size: 18px;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .55; cursor: default; transform: none; }
+    .btn.primary { background: var(--red); color: #fff; box-shadow: 0 6px 0 #861b21; }
+    .btn.primary:active:not(:disabled) { box-shadow: 0 2px 0 #861b21; transform: translateY(4px); }
+    .btn.big { font-size: 24px; padding: 18px 46px; }
+    .btn.ghost { background: transparent; color: var(--green); border: 2px solid var(--line); }
+    .btn.green { background: var(--green); color: var(--cream); }
+    .btn.small { font-size: 15px; padding: 8px 14px; }
+    .link {
+      background: none; border: 0; color: var(--muted);
+      text-decoration: underline; text-underline-offset: 3px; padding: 8px; font-size: 16px;
+    }
+
+    /* Bienvenida */
+    .field {
+      width: 100%;
+      font: inherit;
+      font-size: 20px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: #fff;
+      margin-top: 18px;
+      outline: none;
+    }
+    .field:focus { border-color: var(--green-2); box-shadow: 0 0 0 4px rgba(42, 94, 70, .15); }
+    .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 16px; }
+    .name-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      text-align: left;
+      border: 2px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--ink);
+      transition: border-color .12s, background .12s, transform .12s;
+    }
+    .name-btn:hover { border-color: var(--green-2); }
+    .name-btn:active { transform: scale(.98); }
+    .name-btn small { font-weight: 600; font-size: 14px; color: var(--green-2); }
+    .name-btn.done { background: #f3ede2; color: var(--muted); }
+    .name-btn.done small { color: var(--muted); }
+    .name-btn.mine { border-color: var(--gold); background: #fff6e2; }
+    .empty { color: var(--muted); text-align: center; padding: 18px 0 4px; margin: 0; }
+
+    .mine-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: #fff6e2; border: 2px solid var(--gold); border-radius: 14px;
+      padding: 12px 16px; margin-top: 18px; font-weight: 700;
+    }
+
+    /* Ruleta */
+    .hello { font-size: 22px; margin: 0; }
+    .hello strong { color: var(--red); }
+    .wheel-wrap {
+      position: relative;
+      width: min(86vw, 420px);
+      aspect-ratio: 1;
+      margin: 26px auto 22px;
+    }
+    .wheel-wrap canvas { width: 100%; height: 100%; display: block; filter: drop-shadow(0 10px 18px rgba(38, 34, 29, .22)); }
+    .pointer {
+      position: absolute; left: 50%; top: -14px; transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 18px solid transparent; border-right: 18px solid transparent;
+      border-top: 34px solid var(--ink);
+      z-index: 2;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25));
+    }
+    .pointer::after {
+      content: ""; position: absolute; left: -11px; top: -31px;
+      border-left: 11px solid transparent; border-right: 11px solid transparent;
+      border-top: 21px solid var(--gold);
+    }
+    .wheel-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+    /* Resultado */
+    .result { text-align: center; padding: 36px 22px; }
+    .result .lead { font-size: 20px; margin: 0; color: var(--muted); font-weight: 700; }
+    .result .gift { font-size: 64px; line-height: 1; margin: 6px 0 4px; }
+    .result .who {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(40px, 11vw, 64px);
+      font-weight: 800;
+      color: var(--red);
+      margin: 4px 0 10px;
+      overflow-wrap: anywhere;
+      animation: pop .6s cubic-bezier(.2, 1.4, .4, 1) both;
+    }
+    .result .secret { font-weight: 700; color: var(--green); margin: 0 0 22px; }
+    @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    /* Progreso y tabla secreta */
+    .bar { height: 14px; background: #efe6d6; border-radius: 999px; overflow: hidden; margin-top: 16px; }
+    .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green-2), var(--gold)); border-radius: 999px; transition: width .6s ease; }
+    .progress-text { font-weight: 700; margin: 8px 0 0; }
+    .table-wrap { overflow-x: auto; margin-top: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 17px; }
+    th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--line); }
+    th.c, td.c { text-align: center; }
+    td { padding: 11px 10px; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    td.name { font-weight: 700; }
+    .chip { display: inline-block; font-size: 14px; font-weight: 700; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+    .chip.yes { background: #e2f0e6; color: #1f6a3f; }
+    .chip.no { background: #f3ede2; color: var(--muted); }
+    .fine { color: var(--muted); font-size: 15px; margin: 16px 0 0; }
+
+    /* Admin */
+    .admin { border: 2px dashed var(--green-2); background: #f6f8f2; }
+    .admin h2 { display: flex; align-items: center; gap: 10px; }
+    .admin h3 { font-size: 19px; margin: 26px 0 10px; color: var(--green); }
+    .admin-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .admin-row .field { margin-top: 0; flex: 1 1 200px; font-size: 18px; padding: 10px 14px; }
+    .list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .list li:last-child { border-bottom: 0; }
+    .list .muted { color: var(--muted); font-size: 15px; }
+    .x-btn { border: 0; background: #f3ede2; color: var(--red); width: 34px; height: 34px; border-radius: 50%; font-weight: 800; flex: none; }
+    .x-btn:disabled { color: #bbb; cursor: not-allowed; }
+    .pair-to { font-weight: 800; color: var(--red); }
+    .danger { background: #fff; color: var(--red); border: 2px solid var(--red); }
+
+    footer { text-align: center; color: var(--muted); font-size: 14px; padding: 34px 16px 0; }
+    footer .band { margin-top: 26px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+      background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 14px;
+      font-weight: 700; font-size: 16px; max-width: calc(100vw - 32px); text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%); }
+    #confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 40; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .result .who { animation: none; }
+      .bar span { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner" id="demoBanner" hidden>Modo de prueba: esto no es el sorteo real y solo se guarda en este navegador.</div>
+
+  <header class="hero">
+    <div class="band"></div>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow">Familia · 2026</p>
+      <h1>Bienvenidos al <em>Intercambio de Regalos</em></h1>
+      <p class="note" id="note" hidden></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card center" id="screen-loading">
+      <p class="sub">Cargando el sorteo…</p>
+    </section>
+
+    <section class="card center" id="screen-error" hidden>
+      <h2>Algo no está listo todavía</h2>
+      <p class="sub" id="errorText">No se pudo conectar con el sorteo. Intenta de nuevo en un rato.</p>
+    </section>
+
+    <section class="card" id="screen-welcome" hidden>
+      <h2 id="welcomeTitle">Ingresa tu nombre para empezar</h2>
+      <p class="sub" id="welcomeSub">Busca tu nombre y tócalo.</p>
+      <div class="mine-banner" id="mineBanner" hidden>
+        <span id="mineBannerText"></span>
+        <button class="btn green small" id="mineBannerBtn">Ver a quién me tocó</button>
+      </div>
+      <input class="field" id="nameInput" type="text" placeholder="Escribe tu nombre…" autocomplete="off" autocapitalize="words" aria-label="Tu nombre">
+      <div class="names" id="nameList"></div>
+      <p class="empty" id="nameEmpty" hidden></p>
+    </section>
+
+    <section class="card center" id="screen-wheel" hidden>
+      <p class="hello" id="hello"></p>
+      <p class="sub" id="wheelSub">En la ruleta están los nombres que todavía no tienen quién les regale. ¡Dale!</p>
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" role="img" aria-label="Ruleta con los nombres disponibles"></canvas>
+      </div>
+      <div class="wheel-actions">
+        <button class="btn primary big" id="spinBtn">¡Girar!</button>
+        <button class="link" id="backBtn">No soy yo, regresar</button>
+      </div>
+    </section>
+
+    <section class="card result" id="screen-result" hidden>
+      <p class="lead" id="resultLead">Te toca regalarle a…</p>
+      <div class="gift" aria-hidden="true">🎁</div>
+      <p class="who" id="resultName"></p>
+      <p class="secret" id="resultSecret">🤫 Es secreto. ¡No le digas a nadie!</p>
+      <button class="btn green" id="resultDone">Listo</button>
+    </section>
+  </main>
+
+  <div class="below">
+    <section class="card" id="progress" hidden>
+      <h2>Así va el sorteo</h2>
+      <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+      <p class="progress-text" id="progressText"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Persona</th><th class="c">¿Ya giró?</th><th class="c">¿Ya tiene quién le regale?</th></tr>
+          </thead>
+          <tbody id="progressBody"></tbody>
+        </table>
+      </div>
+      <p class="fine">Nadie se puede repetir: en cuanto a alguien ya le toca un regalo, su nombre sale de la ruleta. Cada quien da un regalo y recibe uno, así que funciona aunque seamos impares. Lo que le tocó a cada quien es secreto.</p>
+    </section>
+
+    <section class="card admin" id="admin" hidden>
+      <h2>⚙️ Admin</h2>
+
+      <div id="adminLocked">
+        <p class="sub">Escribe el PIN de admin (el mismo del Vault).</p>
+        <div class="admin-row" style="margin-top:12px">
+          <input class="field" id="pinInput" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+          <button class="btn green" id="pinBtn">Entrar</button>
+        </div>
+      </div>
+
+      <div id="adminOpen" hidden>
+        <h3>🎡 Girar por alguien</h3>
+        <p class="sub" style="margin-top:0">Para quien no pueda hacerlo solo (como los abuelos). El resultado lo ves tú y se lo cuentas.</p>
+        <ul class="list" id="proxyList" style="margin-top:10px"></ul>
+
+        <h3>👨‍👩‍👧‍👦 Lista de la familia</h3>
+        <div class="admin-row">
+          <input class="field" id="addInput" type="text" placeholder="Nombre (ej. Abuela Rosa)" autocomplete="off" autocapitalize="words" maxlength="40">
+          <button class="btn green" id="addBtn">Agregar</button>
+        </div>
+        <ul class="list" id="peopleList" style="margin-top:10px"></ul>
+        <p class="fine" style="margin-top:8px">Solo puedes quitar a alguien si todavía no ha girado y nadie le ha sacado.</p>
+
+        <h3>📝 Mensaje para todos</h3>
+        <div class="admin-row">
+          <input class="field" id="noteInput" type="text" placeholder="Ej. Presupuesto: Q200 · Intercambio el 24 de diciembre" maxlength="200">
+          <button class="btn green" id="noteBtn">Guardar</button>
+        </div>
+
+        <h3>🔒 Quién le regala a quién</h3>
+        <p class="sub" style="margin-top:0">Escondido para que no te arruines la sorpresa. Toca “Ver” solo si alguien olvidó a quién le tocó.</p>
+        <ul class="list" id="pairList" style="margin-top:10px"></ul>
+
+        <h3>⚠️ Reiniciar</h3>
+        <div class="admin-row">
+          <button class="btn danger small" id="resetBtn">Borrar todos los giros y empezar de nuevo</button>
+          <button class="btn ghost small" id="resetDemoBtn" hidden>Volver a los nombres de prueba</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Hecho con cariño para la familia 🇬🇹
+    <div class="band thin"></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

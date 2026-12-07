@@ -1,0 +1,107 @@
+{
+  "rules": {
+    "active_session": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".validate": "newData.isString() && newData.val().length < 64"
+    },
+    "sessions": {
+      ".read": true,
+      "$session": {
+        "phase": {
+          ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+          ".validate": "newData.val() === 'nominations' || newData.val() === 'winner_declared'"
+        },
+        "winner": {
+          ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+          ".validate": "newData.hasChildren(['id', 'votes'])"
+        },
+        "ballots": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('sessions').child($session).child('phase').val() !== 'winner_declared'",
+            "$movie": {
+              ".validate": "newData.val() === true"
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "history": {
+      ".read": true,
+      "$session": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+        ".validate": "newData.hasChildren(['id', 'at'])"
+      }
+    },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "maxPicks": {
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50"
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && root.child('config/adminPin').exists()",
+        ".validate": "newData.val() === root.child('config/adminPin').val()"
+      }
+    },
+    "intercambio2026": {
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "people": {
+        ".read": true,
+        "$id": {
+          ".validate": "newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 40"
+        }
+      },
+      "settings": {
+        ".read": true,
+        "note": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "state": {
+        ".read": true,
+        "count": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+        },
+        "spun": {
+          "$id": {
+            ".write": "auth != null && !data.exists()",
+            ".validate": "newData.val() === true && root.child('intercambio2026').child('people').child($id).exists() && newData.parent().parent().parent().child('pairs').child($id).exists()"
+          }
+        },
+        "taken": {
+          "$id": {
+            ".write": "auth != null && !data.exists()",
+            ".validate": "newData.val() === true && root.child('intercambio2026').child('people').child($id).exists()"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "pairs": {
+        ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+        "$giver": {
+          ".write": "auth != null && !data.exists()",
+          ".validate": "newData.isString() && newData.val() !== $giver && root.child('intercambio2026').child('people').child(newData.val()).exists() && newData.parent().parent().child('state').child('taken').child(newData.val()).val() === true"
+        }
+      },
+      "$other": {
+        ".validate": false
+      }
+    }
+  }
+}
