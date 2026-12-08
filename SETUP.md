@@ -1,7 +1,8 @@
 # Intercambio de Regalos · Familia 2026
 
 Página del sorteo: cada quien escoge su nombre, gira la ruleta y le sale a quién le regala.
-Usa el mismo Firebase del Vault (`the-vault-c719f`), guardado aparte bajo `intercambio2026`.
+Tiene su propio proyecto de Firebase, **`intercambio-familia-a4eb1`**, totalmente aparte del Vault.
+Nada de lo que cambies en el Vault lo afecta.
 
 ## Cómo funciona
 
@@ -12,17 +13,21 @@ Usa el mismo Firebase del Vault (`the-vault-c719f`), guardado aparte bajo `inter
 - **Tabla secreta:** todos ven quién ya giró y a quién ya le toca un regalo, pero no quién le regala a quién.
 - El resultado se guarda en el celular de cada quien. Si alguien lo olvida, tú lo puedes ver en el panel de admin.
 
-## Ponerlo a funcionar (una vez, unos 5 minutos)
+## Ponerlo a funcionar (una vez)
 
-1. **Publica las reglas nuevas.** [Firebase console](https://console.firebase.google.com/) → proyecto **the-vault-c719f** →
-   **Realtime Database** → pestaña **Rules** → borra todo y pega lo que está en [`database.rules.json`](database.rules.json) → **Publish**.
-   Ese archivo trae las reglas del Vault **sin cambios** y además la parte nueva `intercambio2026`.
-   (La copia de `database.rules.json` que está en el repo del Vault también está actualizada, para que no se borren si algún día publicas desde allá.)
-2. **Abre la página con `?admin` al final del link** y escribe el PIN de admin (el mismo del Vault).
-   Si tu celular ya es admin en el Vault, te deja entrar directo.
-3. **Agrega a la familia** en “Lista de la familia”. Puedes seguir agregando gente aunque ya hayan girado algunos, siempre que todavía falte alguien por girar.
-4. (Opcional) Escribe un **mensaje para todos**, por ejemplo el presupuesto y la fecha.
-5. **Manda el link sin `?admin`** al chat de la familia.
+Todo en la [consola de Firebase](https://console.firebase.google.com/) → proyecto **intercambio-familia**.
+
+1. **Inicio de sesión anónimo:** **Authentication** → **Sign-in method** → **Anonymous** → **Enable** → Save.
+   Cada visitante recibe un ID invisible; nadie tiene que crear cuenta.
+2. **Reglas:** **Realtime Database** → pestaña **Rules** → borra todo y pega lo que está en
+   [`database.rules.json`](database.rules.json) → **Publish**. Son solo las reglas del intercambio.
+3. **PIN de admin:** **Realtime Database** → pestaña **Data** → pasa el mouse sobre la raíz → **+** →
+   key `config`; dentro de ella agrega key `adminPin` con tu PIN **entre comillas**, por ejemplo `"4821"` → Add.
+   Nadie lo puede leer desde la página: Firebase lo revisa solo.
+4. **Abre la página con `?admin` al final del link** y escribe ese PIN. Ese navegador queda como admin.
+5. **Agrega a la familia** en “Lista de la familia”. Puedes seguir agregando gente aunque ya hayan girado algunos, siempre que todavía falte alguien por girar.
+6. (Opcional) Escribe un **mensaje para todos**, por ejemplo el presupuesto y la fecha.
+7. **Manda el link sin `?admin`** al chat de la familia: https://dsmb32.github.io/intercambio-familia/
 
 ## Los abuelos (o quien no pueda solo)
 

@@ -578,7 +578,10 @@ async function start() {
     });
   } catch (e) {
     console.error("[intercambio]", e);
-    fail("No se pudo conectar. Revisa tu internet y recarga la página.");
+    const authOff = /operation-not-allowed|admin-restricted-operation/.test(e?.code || "");
+    fail(ADMIN_LINK && authOff
+      ? "Falta activar el inicio de sesión anónimo en Firebase (Authentication → Sign-in method → Anonymous)."
+      : "No se pudo conectar. Revisa tu internet y recarga la página.");
     return;
   }
 

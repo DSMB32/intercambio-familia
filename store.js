@@ -1,5 +1,5 @@
 // Dónde se guarda el sorteo.
-// - Firebase (el mismo proyecto del Vault, bajo "intercambio2026"): lo que usa la familia.
+// - Firebase (su propio proyecto, intercambio-familia-a4eb1, bajo "intercambio2026"): lo que usa la familia.
 // - Demo (?demo en el link): todo en este navegador, para probar sin tocar el sorteo real.
 //
 // Las dos versiones ofrecen lo mismo:
@@ -53,13 +53,13 @@ function newId() {
 // ---------------------------------------------------------------- Firebase
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBOXqKMTAKjv3InmzIgvJPGrMS45wci7go",
-  authDomain: "the-vault-c719f.firebaseapp.com",
-  databaseURL: "https://the-vault-c719f-default-rtdb.firebaseio.com",
-  projectId: "the-vault-c719f",
-  storageBucket: "the-vault-c719f.firebasestorage.app",
-  messagingSenderId: "553364033327",
-  appId: "1:553364033327:web:691a4a21cb171d733b9bda",
+  apiKey: "AIzaSyAuRqDemmW2i8UKQAwHyk4lpXSw32NdcWU",
+  authDomain: "intercambio-familia-a4eb1.firebaseapp.com",
+  databaseURL: "https://intercambio-familia-a4eb1-default-rtdb.firebaseio.com",
+  projectId: "intercambio-familia-a4eb1",
+  storageBucket: "intercambio-familia-a4eb1.firebasestorage.app",
+  messagingSenderId: "331114673110",
+  appId: "1:331114673110:web:a17b62c8d269948d5daa77",
 };
 
 export async function createFirebaseStore({ onError }) {
@@ -75,8 +75,7 @@ export async function createFirebaseStore({ onError }) {
   const auth = getAuth(app);
   const r = (path) => ref(db, path ? `${ROOT}/${path}` : ROOT);
 
-  // Cada visitante recibe un ID invisible (inicio de sesión anónimo), igual que en el Vault.
-  // Como esta página vive en el mismo dominio que el Vault, tu celular ya es admin si lo era allá.
+  // Cada visitante recibe un ID invisible (inicio de sesión anónimo); no tiene que crear cuenta.
   const user = await new Promise((resolve, reject) => {
     const stop = onAuthStateChanged(auth, (u) => {
       if (u) { stop(); resolve(u); }
@@ -116,7 +115,7 @@ export async function createFirebaseStore({ onError }) {
       );
     },
 
-    // Firebase misma revisa el PIN (el mismo de admin del Vault, guardado en config/adminPin).
+    // Firebase misma revisa el PIN (guardado en config/adminPin de este proyecto; nadie lo puede leer).
     async claimAdmin(pin) {
       const attempts = /^\d+$/.test(pin) ? [pin, Number(pin)] : [pin];
       for (const value of attempts) {
